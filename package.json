@@ -1,0 +1,10 @@
+{
+    "name": "agentguard-web-firewall",
+    "version": "1.0.0",
+    "description": "Zero-trust cross-origin browser firewall for multi-agent web workflows.",
+    "type": "module",
+    "scripts": {
+        "test": "node --test tests/policy-tests.js tests/orchestrator-tests.js"
+    },
+    "license": "MIT"
+}

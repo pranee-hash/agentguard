@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1.0",
+  "agent": {
+    "id": "campus-lab-helper",
+    "name": "Campus Lab Availability Agent",
+    "description": "Provides read-only lab seat availability and allows authenticated seat reservations.",
+    "provider": "Peer Trusted Lab"
+  },
+  "endpoint": "http://localhost:8002/agent-rpc",
+  "capabilities": [
+    {
+      "name": "get_lab_status",
+      "description": "Check open seats in a lab room.",
+      "access": "read",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lab_code": { "type": "string", "pattern": "^[A-Z0-9-]{2,10}$" }
+        },
+        "required": ["lab_code"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "reserve_seat",
+      "description": "Reserve a workstation seat for a student.",
+      "access": "write",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lab_code": { "type": "string" },
+          "student_id": { "type": "string" }
+        },
+        "required": ["lab_code", "student_id"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
